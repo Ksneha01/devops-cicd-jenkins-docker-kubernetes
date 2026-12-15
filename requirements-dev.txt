@@ -1,0 +1,4 @@
+-r application/requirements.txt
+
+pytest
+pytest-cov

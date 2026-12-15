@@ -4,3 +4,12 @@ __pycache__
 *.pyc
 .env
 screenshots/
+
+# CI and test artifacts
+.ci-venv/
+.pytest_cache/
+.coverage
+coverage.xml
+tests/
+Jenkinsfile.backup
+requirements-dev.txt

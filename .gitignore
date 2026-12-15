@@ -7,3 +7,8 @@ __pycache__/
 .idea/
 .vscode/
 .DS_Store
+
+# CI and test artifacts
+.ci-venv/
+.coverage
+coverage.xml

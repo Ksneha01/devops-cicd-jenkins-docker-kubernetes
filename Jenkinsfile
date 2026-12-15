@@ -37,6 +37,26 @@ pipeline {
             }
         }
 
+        stage('Automated Tests & Coverage') {
+            steps {
+                sh '''
+                    set -eu
+
+                    python3 -m venv .ci-venv
+                    .ci-venv/bin/python -m pip install -r requirements-dev.txt
+
+                    .ci-venv/bin/python -m pytest \
+                      --cov=app \
+                      --cov-report=xml:coverage.xml \
+                      --cov-report=term
+
+                    test -s coverage.xml
+
+                    echo "Automated tests and coverage generation successful."
+                '''
+            }
+        }
+
         stage('SonarQube Code Analysis') {
             steps {
                 script {
