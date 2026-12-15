@@ -79,6 +79,23 @@ pipeline {
                 '''
             }
         }
+        
+
+        stage('Trivy Image Security Scan') {
+            steps {
+                sh '''
+                    echo "Scanning Docker image with Trivy..."
+
+                    trivy image \
+                      --scanners vuln \
+                      --severity HIGH,CRITICAL \
+                      --exit-code 0 \
+                      ${IMAGE_NAME}:${IMAGE_TAG}
+
+                    echo "Trivy security scan completed."
+                '''
+            }
+        }
 
         stage('Deploy Application') {
             steps {
