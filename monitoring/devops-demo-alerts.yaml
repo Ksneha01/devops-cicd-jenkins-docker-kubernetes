@@ -1,0 +1,32 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: devops-demo-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: devops-demo-alerts
+      rules:
+        - alert: DevOpsDemoApplicationDown
+          expr: up{namespace="devops-demo"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "DevOps Demo application is down"
+            description: "Application pod {{ $labels.pod }} is unavailable."
+
+        - alert: DevOpsDemoHighHTTP5xxRate
+          expr: |
+            sum(rate(http_requests_total{namespace="devops-demo",status=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(http_requests_total{namespace="devops-demo"}[5m])), 0.001)
+            > 0.05
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High HTTP 5xx error rate"
+            description: "The application HTTP 5xx error rate has exceeded 5% for 2 minutes."

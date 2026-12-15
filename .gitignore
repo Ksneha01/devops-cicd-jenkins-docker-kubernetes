@@ -12,3 +12,10 @@ __pycache__/
 .ci-venv/
 .coverage
 coverage.xml
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
