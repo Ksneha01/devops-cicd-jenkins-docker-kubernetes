@@ -1,4 +1,4 @@
-# End-to-End DevOps CI/CD Pipeline Automation with Jenkins, Docker & Kubernetes
+# DevOps CI/CD Pipeline Automation with Jenkins, Docker & Kubernetes
 
 ## Project Overview
 
